@@ -2,7 +2,7 @@
 
 This is my personal developer portfolio showcasing my projects, technical skills, and work in the domain of Electronics, IoT, and Web Development.
 
-🔗 Live Website: https://jay-jain-portfolio.netlify.app
+🔗 Live Website:https://jayjain.netlify.app/
 
 ---
 
@@ -72,4 +72,4 @@ Available directly on the portfolio (embedded viewer + download option)
 
 **Jay Jain**  
 Electronics Engineering Student | IoT & VLSI Enthusiast 
-website link: https://jayjain.netlify.app/
+
