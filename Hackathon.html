@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart India Hackathon 2025 – Indigenous Contactless ITMS | Team NIRMAAN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Minimal internal styling (you can merge with your main portfolio CSS) -->
+     <script>
+        document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".fade-up");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, { threshold: 0.2 });
+
+    elements.forEach(el => observer.observe(el));
+});
+
+     </script>
+<style>
+    /* ====== GLOBAL PAGE STYLE ====== */
+body {
+    background: #06090f;
+    color: #eaffff;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.65;
+}
+
+#sih-itms-project {
+    max-width: 1100px;
+    margin: auto;
+    padding: 10px 20px;
+}
+
+
+/* ====== HEADINGS ====== */
+h1, h2, h3, h4 {
+    color: #00eaff;
+    margin-bottom: 12px;
+    font-weight: 700;
+    text-align: left !important;
+}
+
+h1 {
+    text-align: center !important;
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #8bb4c7;
+    font-size: 1rem;
+}
+
+.tagline {
+    text-align: center;
+    color: #00c3ff;
+    font-size: 1.05rem;
+    margin-bottom: 25px;
+}
+
+
+/* ====== SECTIONS ====== */
+section {
+    padding: 28px 0;
+    border-bottom: 1px solid #1c2630;
+}
+
+
+/* ====== TEXT ====== */
+p {
+    margin: 8px 0 12px;
+    font-size: 1.02rem;
+}
+
+ul, ol {
+    margin-left: 22px;
+}
+
+ul li, ol li {
+    margin-bottom: 6px;
+}
+
+
+/* ====== BADGES (Theme-Based) ====== */
+.badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.badge {
+    background: rgba(0, 200, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 18px;
+    color: #00eaff;
+    border: 1px solid #00eaff44;
+    font-size: 0.85rem;
+}
+
+
+/* ====== TABLE ====== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.96rem;
+    margin-top: 10px;
+}
+
+table th, table td {
+    border: 1px solid #23313d;
+    padding: 10px;
+}
+
+table th {
+    background: #0c1218;
+    color: #00eaff;
+    font-weight: 600;
+}
+
+
+/* ====== TECH PILLS ====== */
+.key-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pill {
+    background: rgba(0, 200, 255, 0.12);
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: #00eaff;
+    border: 1px solid #00eaff55;
+    font-size: 0.85rem;
+}
+
+
+/* ====== BUTTONS ====== */
+.btn-link {
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    margin: 4px;
+}
+
+.btn-primary {
+    background: #00c8ff;
+    color: #000;
+}
+
+.btn-outline {
+    border: 1px solid #00c8ff;
+    color: #00c8ff;
+}
+
+
+/* ====== PDF VIEWER ====== */
+.pdf-frame {
+    width: 90%;
+    height: 480px;
+    border: 1px solid #1f2d36;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+
+/* ====== VIDEO ====== */
+.video-section iframe {
+    border-radius: 6px;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.12);
+}
+
+
+/* ====== FADE UP ANIMATION ====== */
+.fade-up {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 650px) {
+    .pdf-frame {
+        height: 360px;
+    }
+    h1 { font-size: 1.9rem; }
+}
+
+</style>
+</head>
+<body>
+<div class="container" id="sih-itms-project">
+
+    <h1>Indigenous Contactless ITMS for Indian Railways</h1>
+    <div class="subtitle">
+        Smart India Hackathon (SIH) 2025 – Hardware Edition
+    </div>
+    <div class="tagline">
+        Turning every train into an intelligent track-monitoring train using IoT, AI/ML, and edge computing.
+    </div>
+
+    <section>
+        <h2>Problem Statement Details</h2>
+        <p><strong>Problem Statement ID:</strong> SIH25020</p>
+        <p><strong>Problem Statement Title:</strong> Development of indigenous contactless Integrated Track Monitoring Systems (ITMS) for Track Recording on Indian Railways</p>
+        <div class="badge-row">
+            <span class="badge">Theme: Smart Automation</span>
+            <span class="badge">Category: Hardware</span>
+            <span class="badge">Team Name: NIRMAAN</span>
+            <span class="badge">Domain: Railways, IoT, AI/ML, Embedded Systems</span>
+        </div>
+        <p>
+            The Indian Railways requires accurate, real-time diagnostic tools to assess the health of its extensive rail
+            network. Existing solutions rely heavily on a small number of expensive Track Recording Cars (TRCs), which
+            leads to limited coverage, infrequent inspections, and delayed detection of critical track defects.
+        </p>
+    </section>
+
+    <section>
+        <h2>Project Overview</h2>
+        <p>
+            Our solution proposes a compact, <strong>indigenous contactless Integrated Track Monitoring System (ITMS)</strong>
+            that can be retrofitted under any train coach. This “Mini-TRC” concept converts regular coaches into
+            monitoring units, enabling <strong>continuous and real-time track-health monitoring</strong> without requiring
+            dedicated TRC trains.
+        </p>
+        <ul>
+            <li><strong>Compact Contactless ITMS Kit:</strong> A bolt-on hardware kit mounted under any coach, capable of
+                multi-modal sensing, GNSS/GPS tagging, on-edge preprocessing, and hybrid connectivity.</li>
+            <li><strong>Early Defect Detection:</strong> Multi-sensor fusion detects surface cracks, misalignment, rail wear,
+                missing fasteners/bolts, ballast issues, and abnormal vibrations before they become critical.</li>
+            <li><strong>Retrofit Philosophy:</strong> No special TRC rake required. Any regular train coach becomes a
+                mobile track recorder.</li>
+            <li><strong>Data Integration & Analytics:</strong> Collected data is sent to a centralized backend, integrated with
+                existing Indian Railways maintenance systems, and used for historical trend analysis and
+                predictive maintenance.</li>
+            <li><strong>Goal:</strong> Provide real-time, comprehensive track-health data including gauge alignment, wear,
+                cracks, fastener condition, and ride quality for both broad-gauge and narrow-gauge tracks.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Technical Approach</h2>
+
+        <h3>1. Sensor Suite (Multi-Modal Sensing)</h3>
+        <ul>
+            <li>Dual laser triangulation sensors for track alignment, twists, and rail wear profiles.</li>
+            <li>Inertial Measurement Units (IMUs) and accelerometers for vertical and horizontal unevenness and ride quality.</li>
+            <li>High-speed industrial cameras to inspect missing clips, bolts, fasteners, and ballast conditions.</li>
+            <li>LiDAR for clearance checks and maintaining safe distance from nearby structures.</li>
+            <li>Additional sensors: ultrasonic, temperature, strain, humidity, and GPS/GNSS for comprehensive monitoring.</li>
+        </ul>
+
+        <h3>2. Hardware & Compute Platform</h3>
+        <ul>
+            <li><strong>Jetson Nano</strong> for on-board AI inference and computer vision tasks.</li>
+            <li><strong>Raspberry Pi / similar SBC</strong> for data logging, networking, and device-level control.</li>
+            <li>Rugged EMI-shielded enclosure with vibration isolation mounts, cooling fans, and reliable power input
+                from TRC auxiliary supply or local battery pack.</li>
+            <li>Modular design that allows sensors and compute units to be upgraded as technology evolves.</li>
+        </ul>
+
+        <h3>3. Data Acquisition & Edge Processing</h3>
+        <ul>
+            <li>Sampling at approximately <strong>0.25 m resolution</strong> (every 25 cm), supporting train speeds from
+                <strong>20 km/h to 120 km/h</strong>.</li>
+            <li>On-board time synchronization using GPS and RTC for accurate geo-tagging of each measurement.</li>
+            <li>Preprocessing steps: noise filtering, signal conditioning, defect feature extraction (geometry, wear,
+                vibration signatures, thermal anomalies).</li>
+            <li><strong>Data fusion</strong> combining lasers, IMUs, cameras, LiDAR, and other sensors to create a unified
+                defect map along the track.</li>
+        </ul>
+
+        <h3>4. Software, AI & Cloud</h3>
+        <ul>
+            <li>Computer vision and detection using <strong>YOLO</strong>, custom CNNs, and <strong>OpenCV</strong>-based preprocessing pipelines.</li>
+            <li>Ride quality assessment from accelerometer and vibration data.</li>
+            <li>Rail-wear profile extraction using LiDAR/laser scanner data.</li>
+            <li>System integration using <strong>Python</strong> and <strong>ROS</strong> for modular data flow and communication.</li>
+            <li>Dataset labelling and management using tools like <strong>Roboflow</strong>.</li>
+            <li>Cloud-based analytics stack for anomaly detection, predictive maintenance, and long-term trend analysis.</li>
+        </ul>
+
+        <h3>5. Prototype Setup</h3>
+        <p>
+            The prototype uses Jetson Nano and Raspberry Pi with industrial cameras, IMU, GPS, LiDAR, and supporting
+            power electronics housed in a robust enclosure. The design is fully modular and runs predominantly on
+            open-source software to keep the system <strong>cost-effective, adaptable, and easy to maintain</strong>.
+        </p>
+    </section>
+
+    <section>
+        <h2>Feasibility & Viability</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Technical Feasibility</h3>
+                <ul>
+                    <li>Uses low-cost, widely available sensors (ultrasonic, accelerometers, cameras, GPS, LiDAR).</li>
+                    <li>Embedded platforms such as ESP32, STM32, Jetson Nano, and Raspberry Pi are capable of realtime preprocessing and AI inference.</li>
+                    <li>Hybrid communication: <strong>LoRa</strong> for rural stretches and <strong>Wi-Fi/4G</strong> for urban sections.</li>
+                    <li>Can operate with solar power plus battery backup for power independence.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Operational Viability</h3>
+                <ul>
+                    <li>Compatible with both <strong>Broad-Gauge</strong> and <strong>Narrow-Gauge</strong> lines.</li>
+                    <li>Rugged, compact, and modular design suitable for harsh Indian railway environments.</li>
+                    <li>Highly scalable: from a prototype costing ~₹80k–₹100k to a large deployment fleet across
+                        multiple trains and zones.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Use Cases</h3>
+        <ul>
+            <li><strong>Indian Railways Safety Monitoring:</strong> Detect cracks, weld failures, misalignments, and hotspots to prevent derailments.</li>
+            <li><strong>Predictive Maintenance:</strong> Early alerts to engineers, reducing downtime and unplanned disruptions.</li>
+            <li><strong>Urban Metro Systems:</strong> High-frequency monitoring for metro and rapid transit networks.</li>
+            <li><strong>Private & Freight Corridors:</strong> Ensuring reliability and safety of cargo routes.</li>
+            <li><strong>Export Potential:</strong> Low-cost kits for developing countries with large railway networks in
+                Africa and Southeast Asia.</li>
+        </ul>
+
+        <h3>Challenges & Solutions</h3>
+        <ul>
+            <li><strong>Sensor Noise & Reliability:</strong> Use digital filtering, sensor fusion, and robust calibration routines.</li>
+            <li><strong>Ruggedization:</strong> IP65 enclosures, industrial-grade components, and vibration-damping mounts.</li>
+            <li><strong>Connectivity Gaps:</strong> Hybrid approach with LoRa + 4G/Wi-Fi and local SD card backup to avoid data loss.</li>
+            <li><strong>Maintenance of IoT Kits:</strong> Regular calibration, self-check algorithms, and a dedicated maintenance dashboard.</li>
+            <li><strong>Adoption Resistance:</strong> Pilot deployments with RDSO and Indian Railways to demonstrate safety and cost benefits.</li>
+        </ul>
+
+        <h3>Business Potential</h3>
+        <ul>
+            <li>Indian Railways’ safety & maintenance market is estimated at <strong>₹5,000+ Cr annually</strong>.</li>
+            <li>Potential to replace or complement TRCs using thousands of retrofit kits across the network.</li>
+            <li>B2G model: Supply kits to Indian Railways, Metro corporations, and freight operators.</li>
+            <li>Subscription-based cloud dashboard and predictive maintenance reporting services.</li>
+            <li>Export of cost-effective, indigenous monitoring solutions to global rail networks.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Impacts & Benefits</h2>
+
+        <h3>1. Social Impact</h3>
+        <ul>
+            <li>Continuous real-time monitoring reduces derailment risks by catching defects early.</li>
+            <li>Improved passenger and staff safety, saving lives and avoiding major accidents.</li>
+            <li>Builds public confidence in the safety and reliability of Indian Railways.</li>
+        </ul>
+
+        <h3>2. Economic Impact</h3>
+        <ul>
+            <li>Low-cost prototype (~₹80k–₹100k) with high return on investment.</li>
+            <li>Predictive maintenance reduces inspection, repair, and failure-related costs.</li>
+            <li>Improved punctuality by minimizing unscheduled downtime and track closures.</li>
+            <li>Easy scalability across multiple coaches with minimal additional investment.</li>
+        </ul>
+
+        <h3>3. Environmental Impact</h3>
+        <ul>
+            <li>Energy-efficient IoT devices with battery and solar support help reduce carbon footprint.</li>
+            <li>Extended track life through early detection reduces frequent rail replacement and waste.</li>
+            <li>Lower fuel usage compared to heavy TRC operations for periodic inspections.</li>
+        </ul>
+
+        <h3>4. Technological Benefits</h3>
+        <ul>
+            <li>Advanced <strong>multi-sensor fusion</strong> (ultrasonic, accelerometer, vision, strain, temperature, GPS) for
+                comprehensive diagnostics.</li>
+            <li>AI/ML-based analytics for defect classification, anomaly detection, and trend analysis.</li>
+            <li>Edge preprocessing for faster alerts with cloud backup for large-scale data storage.</li>
+        </ul>
+
+        <h3>5. Strategic & Operational Benefits</h3>
+        <ul>
+            <li>Indigenous solution that reduces dependence on imported TRCs and foreign spare parts.</li>
+            <li>Supports <strong>Atmanirbhar Bharat</strong> and <strong>Make in India</strong> initiatives.</li>
+            <li>Modular and upgradable design compatible with both broad and narrow gauges.</li>
+            <li>Any train can act as a monitoring train, enabling continuous track surveillance.</li>
+            <li>Seamless connectivity and user-friendly dashboards/mobile apps for railway staff.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Comparison: Existing Foreign ITMS vs Proposed Indigenous ITMS</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Existing Foreign ITMS (TRCs)</th>
+                    <th>Proposed Indigenous ITMS (Retrofit Kits)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Deployment</td>
+                    <td>Requires dedicated Track Recording Cars with limited availability.</td>
+                    <td>Compact modular kit retrofitted under any train coach (broad and narrow gauge).</td>
+                </tr>
+                <tr>
+                    <td>Cost</td>
+                    <td>₹15–20 Cr per TRC with high operational costs.</td>
+                    <td>~₹80k–₹100k per prototype, scalable and low operational cost.</td>
+                </tr>
+                <tr>
+                    <td>Coverage</td>
+                    <td>Limited runs; not all tracks are inspected frequently.</td>
+                    <td>Continuous monitoring whenever the train runs on the track.</td>
+                </tr>
+                <tr>
+                    <td>Technology Dependence</td>
+                    <td>High dependence on foreign technology, imported spares, and support.</td>
+                    <td>Fully indigenous system using locally available, efficient sensors and components.</td>
+                </tr>
+                <tr>
+                    <td>Sensors</td>
+                    <td>Focus on geometry, alignment, and ultrasonic with bulky hardware.</td>
+                    <td>Multi-sensor fusion (Ultrasonic, Accelerometer, Camera, GPS, Strain, Temperature, etc.).</td>
+                </tr>
+                <tr>
+                    <td>Communication</td>
+                    <td>Offline data collection with manual upload and delayed analysis.</td>
+                    <td>Real-time LoRa (rural) + Wi-Fi/4G (urban) connectivity and instant data transfer.</td>
+                </tr>
+                <tr>
+                    <td>Data Analysis</td>
+                    <td>Mostly offline processing; slower anomaly detection.</td>
+                    <td>AI/ML-based cloud analytics with edge preprocessing for faster decisions.</td>
+                </tr>
+                <tr>
+                    <td>Power Supply</td>
+                    <td>High power requirement, dependent on train engine and heavy systems.</td>
+                    <td>Energy-efficient design with battery backup and optional solar input.</td>
+                </tr>
+                <tr>
+                    <td>Scalability</td>
+                    <td>Hard to scale; limited number of TRCs per zone.</td>
+                    <td>Highly scalable via multiple retrofit kits across trains and regions.</td>
+                </tr>
+                <tr>
+                    <td>Maintenance</td>
+                    <td>High maintenance due to complex, imported systems.</td>
+                    <td>Easy maintenance with indigenous parts; local staff can be trained.</td>
+                </tr>
+                <tr>
+                    <td>Environmental Impact</td>
+                    <td>Higher fuel usage and periodic operation.</td>
+                    <td>Efficient IoT devices extending track life and reducing replacements.</td>
+                </tr>
+                <tr>
+                    <td>Social Impact</td>
+                    <td>Slow response; derailments can occur between TRC runs.</td>
+                    <td>Continuous monitoring with early warnings to save lives.</td>
+                </tr>
+                <tr>
+                    <td>Strategic Value</td>
+                    <td>Import-dependent with limited tech sovereignty.</td>
+                    <td>Indigenous product enhancing strategic independence and innovation.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Skills & Technologies Highlighted</h2>
+        <div class="key-points">
+            <span class="pill">IoT & Embedded Systems</span>
+            <span class="pill">Sensor Integration & Fusion</span>
+            <span class="pill">Computer Vision (YOLO, CNNs, OpenCV)</span>
+            <span class="pill">Edge AI on Jetson Nano</span>
+            <span class="pill">Raspberry Pi / SBC Programming</span>
+            <span class="pill">Python & ROS</span>
+            <span class="pill">LoRa & 4G/Wi-Fi Communication</span>
+            <span class="pill">Cloud Analytics & Dashboards</span>
+            <span class="pill">Predictive Maintenance</span>
+            <span class="pill">Railway Safety & Automation</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>Research & References</h2>
+        <p>
+            The solution is inspired and validated by prior research in track monitoring, structural health monitoring,
+            and sensor-based diagnostics. Selected references:
+        </p>
+        <ol>
+            <li>Parkinson, H., & Iwnicki, S. D. (1999). <em>An intelligent track monitoring system.</em> Infrastructure Maintenance & Renewal.</li>
+            <li>Aw, E. S. (2004). <em>Novel monitoring system to diagnose rail track foundation problems.</em> Doctoral dissertation, MIT.</li>
+            <li>Wang, C. Y., Tsai, H. C., Chen, C. S., & Wang, H. L. (2011). <em>Railway track performance monitoring and safety warning system.</em> Journal of Performance of Constructed Facilities, 25(6), 577–586.</li>
+            <li>Redondi, A., Chirico, M., Borsani, L., Cesana, M., & Tagliasacchi, M. (2013). <em>An integrated system based on wireless sensor networks for patient monitoring, localization and tracking.</em> Ad Hoc Networks, 11(1), 39–53.</li>
+            <li>Imdad, F., Niaz, M. T., & Kim, H. S. (2015). <em>Railway track structural health monitoring system.</em> 2015 15th International Conference on Control, Automation and Systems (ICCAS), IEEE.</li>
+            <li>Amami, M. (2022). <em>A Novel Design Concept of Cost-Effective Permanent Rail-Track Monitoring System.</em> World Journal of Advanced Research and Reviews, 13(3), 451–473.</li>
+        </ol>
+    </section>
+
+    <!-- Demo Video Section -->
+<section class="video-section" style="text-align:center; margin-bottom:30px;">
+    <h2>Project Demo Video</h2>
+    <p>Watch a short demo of our SIH project prototype in action:</p>
+
+    <iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/abdBmYMtwYg" 
+        title="YouTube video player" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+    </iframe>
+</section>
+
+<!-- SIH Problem Statement PDF/HTML Document Section -->
+<section class="pdf-section" style="text-align:center; margin-top:40px;">
+    <h2>Official SIH Problem Statement Document</h2>
+    <p>You can view or download the SIH problem statement below.</p>
+
+    <!-- Updated to your file name SIH.html -->
+    <a href="SIH.pdf" 
+       download 
+       style="display:inline-block; padding:10px 18px; background:#1a73e8; color:#fff; border-radius:20px; text-decoration:none; margin:5px;">
+       Download Document
+    </a>
+
+    <a href="SIH.pdf" 
+       target="_blank" 
+       style="display:inline-block; padding:10px 18px; border:1px solid #1a73e8; color:#1a73e8; border-radius:20px; text-decoration:none; margin:5px;">
+       Open in New Tab
+    </a>
+
+    <iframe 
+        src="SIH.pdf"
+        style="width:90%; max-width:900px; height:480px; border:1px solid #c5cae9; border-radius:8px; margin-top:12px;">
+    </iframe>
+</section>
+
+
+</div>
+</body>
+</html>

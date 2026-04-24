@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightSense</title>
+</head>
+<style>
+/* ===== GLOBAL RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #06090f;
+  color: #eaffff;
+  padding: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== MAIN PROJECT SECTION ===== */
+#nightsense-project {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  background: transparent;
+}
+
+/* ===== HEADINGS ===== */
+h1, h2, h3 {
+  text-align: left !important;
+  font-weight: 700;
+  color: #00d9ff;
+  margin-bottom: 15px;
+}
+
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.8rem; margin-top: 25px; }
+h3 { font-size: 1.4rem; margin-top: 20px; }
+
+/* ===== PARAGRAPH STYLING ===== */
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #dffaff;
+}
+
+/* ===== LISTS ===== */
+ul {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+ul li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+/* ===== LINKS ===== */
+a {
+  color: #00d9ff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:hover {
+  text-shadow: 0 0 12px #00d9ff;
+}
+
+/* ===== HR LINE ===== */
+hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  margin: 25px 0;
+}
+
+/* ===== FADE-UP ANIMATION (same as portfolio) ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all 0.8s ease;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+<script>
+// Fade-up animation for scroll reveal
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+</script>
+
+<body>
+    <section id="nightsense-project" style="font-family: Arial; margin: 40px;">
+    <h1 style="color:#1a73e8;">NightSense: Smart Street Light Automation</h1>
+
+    <p>
+        <strong>NightSense</strong> is an intelligent street-lighting automation system developed using 
+        simple yet effective electronic components such as an 
+        <strong>LDR (Light Dependent Resistor)</strong> and the <strong>741 Operational Amplifier (Op-Amp)</strong>.
+        The project turns street lights <strong>ON automatically during low ambient light</strong> and 
+        <strong>OFF during daytime</strong>, contributing to energy efficiency and smart-city automation.
+    </p>
+
+    <h2>🎯 Project Introduction</h2>
+    <p>
+        Urban areas waste a large amount of electricity due to street lights remaining ON unnecessarily. 
+        NightSense solves this by using an LDR-based comparator system that detects environmental light levels 
+        and controls lighting accordingly. The project is simple, reliable, and ideal for automation beginners 
+        and smart-city applications.
+    </p>
+    
+
+    <h2>🛠️ How the Project Works</h2>
+    <p>
+        The system uses an LDR whose resistance varies with light intensity.  
+        This change is fed into a <strong>741 Op-Amp configured as a comparator</strong>.  
+        When the ambient light level drops below a set threshold:
+    </p>
+    <ul>
+        <li>Comparator output goes HIGH</li>
+        <li>LED / street light turns ON</li>
+    </ul>
+    <p>
+        When light increases above the threshold:
+    </p>
+    <ul>
+        <li>Comparator output goes LOW</li>
+        <li>Light turns OFF</li>
+    </ul>
+
+    <h2>📦 Components Used</h2>
+    <ul>
+        <li>Light Dependent Resistor (LDR)</li>
+        <li>741 Op-Amp IC</li>
+        <li>Resistors (Voltage divider + reference level)</li>
+        <li>LED / load output</li>
+        <li>Breadboard or PCB</li>
+        <li>Power supply (Arduino 5V or 9V battery)</li>
+    </ul>
+
+    <h2>🧰 Circuit Overview</h2>
+    <p>
+        The LDR and a fixed resistor form a voltage divider.  
+        This divider output is applied to one input of the Op-Amp.  
+        A reference voltage (set using a potentiometer or resistor network) is applied to the other input.  
+        The Op-Amp compares the two voltages and switches the LED accordingly.
+    </p>
+
+    <h2>🚀 Applications</h2>
+    <ul>
+        <li>Smart street light systems</li>
+        <li>Home lighting automation</li>
+        <li>Garden and pathway automatic lighting</li>
+        <li>Industrial night-time automation</li>
+        <li>Energy-efficient IoT projects</li>
+    </ul>
+
+    <h2>🌟 Advantages</h2>
+    <ul>
+        <li>Fully automatic, no manual intervention needed</li>
+        <li>Energy saving due to optimized ON/OFF timing</li>
+        <li>Low cost and very easy to build</li>
+        <li>Reliable operation using analog comparator principle</li>
+        <li>Can be extended to IoT-based smart lighting</li>
+    </ul>
+
+    <h2>📸 Project Images & Demo</h2>
+    <p>
+        You can view all real project images on my LinkedIn post here:  
+        <br><br>
+        <a href="YOUR_LINKEDIN_PROFILE_LINK_HERE" 
+           target="_blank" 
+           style="font-size:18px; color:#1a73e8; font-weight:bold;">
+           👉 Click here to view the NightSense project images on LinkedIn
+        </a>
+    </p>
+
+    <div style="margin-top:20px;">
+        <h3>💡 Future Enhancements</h3>
+        <ul>
+            <li>Adding ESP32/IoT to monitor energy usage</li>
+            <li>Implementing automatic fault detection</li>
+            <li>Integrating motion sensors for dynamic brightness</li>
+            <li>Solar-powered version for off-grid lighting</li>
+        </ul>
+    </div>
+
+    <p style="margin-top:25px; font-style:italic;">
+        This project demonstrates how basic electronics can solve real-world urban challenges 
+        through automation and energy efficiency.
+    </p>
+</section>
+
+</body>
+</html>

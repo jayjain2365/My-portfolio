@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Monitoring System</title>
+
+    <!-- ===== FONT AWESOME ICONS ===== -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<style>
+/* ===== GLOBAL RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #06090f;
+  color: #eaffff;
+  padding: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== MAIN CONTAINER (Portfolio-style section card) ===== */
+#industrial-safety-project {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  background: transparent;
+}
+
+/* ===== HEADINGS ===== */
+h2, h3 {
+  text-align: left !important;
+  margin-bottom: 15px;
+  font-weight: 700;
+  color: #00d9ff;
+}
+
+h2 { font-size: 2rem; }
+h3 { font-size: 1.4rem; margin-top: 25px; }
+
+/* ===== PARAGRAPHS ===== */
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #dffaff;
+}
+
+/* ===== LIST STYLING ===== */
+ul {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+ul li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+/* ===== LINK STYLING (portfolio style) ===== */
+a {
+  color: #00d9ff;
+  font-weight: bold;
+  text-decoration: none;
+}
+a:hover {
+  text-shadow: 0 0 12px #00d9ff;
+}
+
+/* ===== ICON FIX ===== */
+i { margin-right: 8px; }
+
+/* ===== HR LINE ===== */
+hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  margin: 25px 0;
+}
+
+/* ===== ANIMATIONS (Matching Portfolio) ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all 0.8s ease;
+}
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<section id="industrial-safety-project" class="fade-up">
+
+  <h2>
+    <i class="fa-solid fa-industry"></i>
+    Industrial Safety & Monitoring System (IoT | ESP32)
+  </h2>
+
+  <p>
+    This project is a real-time <strong>Industrial Safety and Environmental Monitoring System</strong> built using 
+    <strong>ESP32</strong>, designed to detect hazardous conditions such as gas leakage, fire, and abnormal temperature 
+    or humidity. The system automatically activates safety mechanisms (fan, buzzer alert) and provides a 
+    <strong>live monitoring dashboard</strong> accessible on any browser on the same network.
+  </p>
+
+  <hr>
+
+  <h3><i class="fa-solid fa-microchip"></i> Hardware Components Used</h3>
+  <ul>
+    <li>ESP32 Wi-Fi Microcontroller</li>
+    <li>DHT11 Temperature & Humidity Sensor</li>
+    <li>MQ-2 Gas Leak Sensor</li>
+    <li>Flame Sensor Module</li>
+    <li>Relay Module (2-channel)</li>
+    <li>Active Buzzer for alert</li>
+    <li>LED Indicators</li>
+    <li>Cooling Fan</li>
+  </ul>
+
+  <hr>
+
+  <h3><i class="fa-solid fa-code"></i> Software & Features</h3>
+  <ul>
+    <li>ESP32 Web Server for live dashboard</li>
+    <li>Auto-mode safety system</li>
+    <li>Manual / Auto Fan Control</li>
+    <li>Real-time readings of:
+      <ul>
+        <li>🌡 Temperature</li>
+        <li>💧 Humidity</li>
+        <li>💨 Gas Leakage</li>
+        <li>🔥 Flame Detection</li>
+      </ul>
+    </li>
+    <li>JSON API output</li>
+    <li>Mobile-friendly UI</li>
+  </ul>
+
+  <hr>
+
+  <h3><i class="fa-solid fa-play"></i> Working Principle</h3>
+  <p>
+    The ESP32 reads sensor data every 1.5 seconds. When readings exceed safety limits:
+  </p>
+  <ul>
+    <li>Fan turns ON automatically</li>
+    <li>Buzzer sounds alert</li>
+    <li>Dashboard shows <span style="color:red; font-weight:bold;">⚠️ UNSAFE CONDITION</span></li>
+    <li>LED turns RED</li>
+  </ul>
+
+  <p>When normal, the system switches back to safe mode.</p>
+
+  <hr>
+
+  <h3><i class="fa-solid fa-display"></i> Web Dashboard Features</h3>
+  <ul>
+    <li>Live sensor display</li>
+    <li>Green/Red safety indicators</li>
+    <li>Fan toggle buttons</li>
+    <li>Responsive UI</li>
+    <li>AJAX updates</li>
+  </ul>
+
+  <hr>
+
+  <h3><i class="fa-solid fa-gears"></i> Applications</h3>
+  <ul>
+    <li>Industrial safety</li>
+    <li>Chemical plants</li>
+    <li>Fire monitoring</li>
+    <li>Smart factories</li>
+    <li>Warehouse safety</li>
+  </ul>
+
+  <hr>
+
+  <h3><i class="fa-solid fa-lightbulb"></i> Future Enhancements</h3>
+  <ul>
+    <li>Firebase / Cloud integration</li>
+    <li>SMS / WhatsApp Alerts</li>
+    <li>Android App</li>
+    <li>Machine Learning prediction</li>
+    <li>Solar + Battery backup</li>
+  </ul>
+
+  <hr>
+
+  <p>
+  <ul> <li>To watch the demo video:  </li>
+   <video src="industrial.mp4" autoplay muted loop controls width="500"></video>
+  </p>
+
+  <hr>
+
+<h3><i class="fa-solid fa-file-code"></i> Source Code</h3>
+
+<p>You can download the code for this project from the below.</p>
+
+<a href="industrial_code.ino" download style="color:#00d9ff; font-weight:bold;">
+📥 Download Source Code (.ino)
+</a>
+</section>
+
+<!-- ===== JS FOR SCROLL FADE ANIMATION ===== -->
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting)
+      entry.target.classList.add("show");
+  });
+});
+
+document.querySelectorAll(".fade-up").forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay Jain | Portfolio</title>
+    <script>
+        // ===============================
+        // MOBILE NAVBAR (Hamburger Toggle)
+        // ===============================
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const hamburger = document.getElementById("hamburger");
+            const mobileMenu = document.getElementById("mobileMenu");
+
+            // Toggle mobile menu
+            hamburger.addEventListener("click", () => {
+                mobileMenu.style.display =
+                    mobileMenu.style.display === "flex" ? "none" : "flex";
+            });
+
+            // Close menu when clicking a link
+            document.querySelectorAll(".mobile-menu a").forEach(link => {
+                link.addEventListener("click", () => {
+                    mobileMenu.style.display = "none";
+                });
+            });
+
+        });
+
+
+        // ===============================
+        // FADE-UP ANIMATION
+        // ===============================
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const elements = document.querySelectorAll(".fade-up");
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            elements.forEach(el => observer.observe(el));
+
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+
+            document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(link => {
+                link.addEventListener('click', function (e) {
+
+                    const targetID = this.getAttribute("href");
+
+                    if (targetID && targetID.startsWith("#")) {
+                        const target = document.querySelector(targetID);
+                        if (target) {
+                            e.preventDefault();
+                            window.scrollTo({
+                                top: target.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+
+                });
+            });
+
+        });
+
+    </script>
+    <style>
+        /* RESET */
+        /* ============================================
+   🔥 MOBILE OPTIMIZATION (For screens < 768px)
+   ============================================ */
+        /* =====================================================
+   📱 MOBILE VIEW FIXES (max-width: 768px)
+   ===================================================== */
+        @media (max-width: 768px) {
+
+            /* NAVBAR */
+            .nav-container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px 15px;
+            }
+
+            /* Hide desktop nav links */
+            .nav-links {
+                display: none !important;
+            }
+
+            /* Show hamburger */
+            #hamburger {
+                display: block !important;
+                font-size: 30px;
+                cursor: pointer;
+                color: #eaffff;
+            }
+
+            /* Mobile dropdown menu */
+            .mobile-menu {
+                display: none;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.05);
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+                backdrop-filter: blur(10px);
+            }
+
+            .mobile-menu a {
+                padding: 12px 20px;
+                color: #eaffff;
+                font-size: 1.05rem;
+                text-decoration: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            /* HERO */
+            .hero {
+                padding: 120px 15px 30px;
+                text-align: center;
+            }
+
+            .hero-card {
+                padding: 20px;
+                margin: 0 5px;
+                border-radius: 16px;
+            }
+
+            .hero-img {
+                width: 150px;
+                height: 150px;
+            }
+
+            .hero-name {
+                font-size: 2rem;
+            }
+
+            .hero-role {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn,
+            .btn-outline {
+                width: 100%;
+                padding: 12px;
+                text-align: center;
+            }
+
+            /* CONTACT BAR */
+            .contact-card {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                padding: 10px;
+            }
+
+            .contact-item {
+                width: 95%;
+                justify-content: center;
+                padding: 10px;
+                font-size: 1rem;
+            }
+
+            /* ABOUT TEXT */
+            .about-card p {
+                font-size: 1rem;
+                line-height: 1.55;
+                padding: 0 5px;
+                text-align: left;
+            }
+
+            /* EDUCATION */
+            .edu-item {
+                flex-direction: row;
+                padding: 15px;
+            }
+
+            /* SKILLS GRID → single column */
+            .skills-grid {
+                grid-template-columns: 1fr !important;
+                gap: 15px;
+            }
+
+            /* ACHIEVEMENTS GRID → single column */
+            .achievements-grid {
+                grid-template-columns: 1fr !important;
+                gap: 15px;
+            }
+
+            /* PROJECTS */
+            .project-item {
+                padding: 16px;
+                margin-bottom: 14px;
+            }
+
+            .project-title {
+                font-size: 1.1rem;
+            }
+
+            /* CONTACT SECTION ITEMS VERTICAL */
+            .footer-contact-line {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                text-align: left;
+                margin-left: 10px;
+            }
+
+            /* COPYRIGHT CENTERED */
+            .copyright {
+                text-align: center !important;
+                font-size: 0.9rem;
+                margin-top: 15px;
+            }
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            background: #06090f !important;
+            /* SAME BACKGROUND EVERYWHERE */
+            color: #eaffff;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Remove ANY default section background */
+        section {
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            width: 100%;
+            scroll-margin-top: 100px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            padding: 12px 0;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+        }
+
+        .nav-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #eaffff;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #dffaff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(0, 217, 255, .5);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 150px 20px 40px;
+            text-align: center;
+        }
+
+        .hero-card {
+            max-width: 720px;
+            margin: auto;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .6);
+        }
+
+        .hero-img {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 217, 255, .25);
+            margin-bottom: 12px;
+        }
+
+        .hero-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .hero-role {
+            font-size: 1.25rem;
+            margin-top: 8px;
+            color: #bfefff;
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            margin-top: 10px;
+            color: #96bccc;
+        }
+
+        .hero-buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .btn,
+        .btn-outline {
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .btn {
+            background: rgba(0, 217, 255, 0.15);
+            border: 1px solid rgba(0, 217, 255, .25);
+            color: #eaffff;
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: #bfefff;
+        }
+
+        /* CONTACT BAR */
+        .contact-bar {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .contact-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            background: transparent !important;
+            border: none !important;
+            padding: 5px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            color: #dffaff;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .05);
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .contact-item:hover {
+            background: rgba(0, 217, 255, .18);
+        }
+
+        /* LEFT ALIGN HEADINGS */
+        h2 {
+            text-align: left !important;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            margin-left: 10px;
+        }
+
+        /* SECTION CARDS (transparent) */
+        .about-card,
+        .education-card,
+        .skills-card,
+        .achievements-card,
+        .projects-card,
+        .footer-card {
+            max-width: 1100px;
+            padding: 30px;
+            margin: auto;
+            background: transparent !important;
+            border: none !important;
+        }
+
+        /* EDUCATION BOXES */
+        .edu-item {
+            padding: 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .05);
+            margin-bottom: 18px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .edu-dot {
+            width: 12px;
+            height: 12px;
+            background: #00d9ff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #00d9ff;
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-item {
+            padding: 20px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .05);
+            text-align: center;
+            transition: .3s;
+        }
+
+        .skill-item:hover {
+            background: rgba(255, 255, 255, .06);
+            transform: translateY(-4px);
+        }
+
+        /* ACHIEVEMENTS */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .ach-item {
+            padding: 20px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .05);
+            text-align: center;
+        }
+
+        /* PROJECTS */
+        .project-item {
+            padding: 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .05);
+            transition: .3s;
+            margin-bottom: 18px;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            color: #00d9ff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* CONTACT SECTION (SINGLE LINE) */
+        .footer-contact-line {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        /* COPYRIGHT CENTERED */
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            color: #96bccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">Jay Jain</a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero fade-up" id="home">
+        <div class="hero-card">
+            <img src="myimage.jpg" class="hero-img">
+
+            <h1 class="hero-name">Jay Jain</h1>
+            <p class="hero-role">Electronics & Communication Engineer</p>
+            <p class="hero-sub">• Embedded Systems • IoT • VLSI • FPGA</p>
+
+            <div class="hero-buttons">
+                <a href="resume.pdf" download class="btn">Download Resume</a>
+                <a href="#contact" class="btn-outline">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT BAR -->
+    <section class="contact-bar fade-up">
+        <div class="contact-card">
+            <a class="contact-item">📞 +91 7984806702</a>
+            <a class="contact-item" href="mailto:jayjain2305@gmail.com"><span>✉️</span> jayjain2305@gmail.com</a>
+            <a href="https://linkedin.com/in/jay-jain-9a0ba6286" class="contact-item">🔗 LinkedIn</a>
+            <a href="https://www.instagram.com/_jayjain23_?igsh=MXB1ZDR6ZnQwczh2MQ==" class="contact-item">📸
+                Instagram</a>
+            <a href="https://hdlbits.01xz.net/" class="contact-item">💻 HDLBits</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="fade-up" id="about">
+        <div class="about-card">
+            <h2>About Me</h2>
+            <p>I’m Jay Jain, an Electronics & Communication Engineering student at L.D. College of Engineering,
+                passionate about building real hardware-driven solutions. I love working across VLSI design, Embedded
+                Systems, IoT prototypes, and RISC-based processor concepts—turning ideas into actual working systems
+                through a mix of code, circuits, and simulation.
+
+                I’ve hands-on experience with Verilog, Xilinx Vivado, ESP32, Wokwi simulations, and microcontroller
+                programming. I actively explore how electronics, automation, and intelligence come together to solve
+                real-world problems.
+
+                I believe in staying consistent, learning fast, and being brutally honest with myself while growing
+                technically.
+
+                If you’re into electronics, VLSI, or building cool engineering projects, I’d love to connect!</p>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="fade-up" id="education">
+        <div class="education-card">
+            <h2>Education</h2>
+
+            <a href="CGPA.png" style="text-decoration:none; color:inherit;">
+                <div class="edu-item">
+                    <div class="edu-dot"></div>
+                    <div>
+                        <h3>B.Tech – Electronics & Communication</h3>
+                        <p>L.D. College of Engineering (2023–2027)</p>
+                        <p>CGPA: 9.43/10</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="hsc.jpg" style="text-decoration:none; color:inherit;">
+                <div class="edu-item">
+                    <div class="edu-dot"></div>
+                    <div>
+                        <h3>Higher Secondary (HSC)</h3>
+                        <p>St. Arnold’s School</p>
+                        <p>93.7 Percentile</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="ssc.jpg" style="text-decoration:none; color:inherit;">
+                <div class="edu-item">
+                    <div class="edu-dot"></div>
+                    <div>
+                        <h3>Secondary School (SSC)</h3>
+                        <p>Nalanda High School</p>
+                        <p>99.88 Percentile</p>
+                    </div>
+                </div>
+            </a>
+
+
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="fade-up" id="skills">
+        <div class="skills-card">
+            <h2>Skills</h2>
+
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-icon">💻</div>
+                    <h3>Programming</h3>
+                    <p>Verilog, Embedded C, C++, Python,HTML,CSS,Javascript,Assembly Language</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Hardware / VLSI</h3>
+                    <p>RTL Design, FPGA, VLSI Design Flow, Digital Circuit Design, FPGA,Keil Arm Board,AVR Board
+                    </p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🛠️</div>
+                    <h3>Tools</h3>
+                    <p>Xilinx Vivado, Virtuoso Cadence,Logisim,Arduino IDE</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🤖</div>
+                    <h3>Microcontrollers</h3>
+                    <p>ESP32, ESP8266, Arduino UNO</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">⚡</div>
+                    <h3>Core Domains</h3>
+                    <p>Embedded Systems, IoT, Chip Design</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="fade-up" id="achievements">
+        <div class="achievements-card">
+            <h2>Achievements</h2>
+
+            <div class="achievements-grid">
+                <div class="ach-item">🏆 <h3>Academic Excellence</h3>
+                    <p>
+                        <a href="CGPA.png">CGPA: 9.43</a>
+                    </p>
+                </div>
+                <div class="ach-item">🚀 <h3>Smart India Hackathon</h3>
+                    <p>Cleared Internal College Hackathon Round</p>
+                </div>
+                <div class="ach-item">📘 <h3>NPTEL</h3>
+                    <p><A href="NPTEL_CERTIFICATE.pdf">RTL to GDS Flow Certificate</A></p>
+                </div>
+                <div class="ach-item">🎓 <h3>SSC</h3>
+                    <p>
+                        Topped the whole district with
+                        99.88 Percentile</p>
+                </div>
+                <div class="ach-item">🎓 <h3>HSC</h3>
+                    <p> Topped the whole district in English Medium with 93.7 Percentile</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="fade-up" id="projects">
+        <div class="projects-card">
+            <h2>Projects</h2>
+
+            <div class="project-item">
+                <a class="project-title" href="8_bitriscalu.html">8-Bit RISC ALU Design & Simulation</a>
+                <p>Designed an 8-bit RISC ALU with full instruction set and Vivado-based verification.</p>
+            </div>
+
+            <div class="project-item">
+                <a class="project-title" href="Nightsense.html">NightSense – Smart Street Light System</a>
+                <p>ESP32-based streetlight automation with ambient sensing and brightness optimization.</p>
+            </div>
+
+            <div class="project-item">
+                <a class="project-title" href="Hackathon.html">Integrated Track Monitoring System (SIH)</a>
+                <p>Railway track fault detection using embedded sensors; cleared SIH internal round.</p>
+            </div>
+
+            <div class="project-item">
+                <a class="project-title" href="Industrial.html">Industrial Monitoring System</a>
+                <p>Real-time industrial parameter monitoring with multi-sensor integration and logging.</p>
+            </div>
+
+            <div class="project-item">
+                <a class="project-title" href="Jarvis.html">JARVIS Voice Command System</a>
+                <p>Python-based speech-recognition assistant with command automation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION (SINGLE LINE) -->
+    <section class="fade-up" id="contact">
+        <div class="footer-card">
+
+            <h2>Contact</h2>
+
+            <div class="footer-contact-line">
+                <p>📞 +91 7984806702</p>
+                <p>✉️ jayjain2305@gmail.com</p>
+                <p>🔗 LinkedIn: <a href="https://linkedin.com/in/jay-jain-9a0ba6286">Jay Jain</a></p>
+            </div>
+
+            <p class="copyright">© 2025 Jay Jain</p>
+        </div>
+    </section>
+
+</body>
+
+</html>

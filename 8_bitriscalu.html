@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-bit RISC ALU</title>
+    <style>
+        <style>
+/* ========= RESET ========= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    background: #06090f;
+    color: #eaffff;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    padding: 100px 18px 40px;
+}
+
+a {
+    color: #00d9ff;
+    text-decoration: none;
+}
+a:hover {
+    text-shadow: 0 0 8px rgba(0,217,255,.6);
+}
+
+/* ========= PAGE CONTAINER ========= */
+header, .project-section, .section {
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    padding: 24px 22px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+}
+
+/* ========= HEADER ========= */
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+    color: #eaffff;
+}
+header p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #cfe6f0;
+}
+
+/* ========= SECTION HEADINGS ========= */
+.project-section h2,
+.section h2,
+.section h1 {
+    text-align: left !important;
+    margin-bottom: 12px;
+    color: #eaffff;
+}
+.section h1 {
+    font-size: 1.8rem;
+}
+
+/* ========= TEXT & LISTS ========= */
+.project-section p,
+.section p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #d9f3ff;
+}
+
+.project-section ul,
+.section ul {
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.project-section li,
+.section li {
+    margin-bottom: 5px;
+}
+
+/* ========= CODE BLOCKS ========= */
+pre {
+    background: #05070d;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow-x: auto;
+    margin-top: 12px;
+}
+code {
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 0.88rem;
+    color: #e8f7ff;
+}
+
+/* ========= LINKS IN CARDS ========= */
+.project-section a,
+.section a {
+    font-weight: 600;
+}
+
+/* ========= RESPONSIVE ADJUSTMENTS ========= */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+    header,
+    .project-section,
+    .section {
+        padding: 18px 15px;
+    }
+    header h1 {
+        font-size: 1.9rem;
+    }
+}
+</style>
+<script>// ---------------
+// COLLAPSIBLE SECTIONS
+// ---------------
+document.querySelectorAll(".section").forEach(section => {
+    const header = section.querySelector("h2");
+
+    // Create toggle button
+    const toggleBtn = document.createElement("span");
+    toggleBtn.innerHTML = "&#9660;";   // ▼ icon
+    toggleBtn.classList.add("toggle-icon");
+    header.appendChild(toggleBtn);
+
+    // Start collapsed? false
+    let isCollapsed = false;
+
+    header.addEventListener("click", () => {
+        isCollapsed = !isCollapsed;
+
+        const content = section.querySelector("pre");
+
+        if (isCollapsed) {
+            content.style.display = "none";
+            toggleBtn.innerHTML = "&#9654;";  // ▶ icon
+        } else {
+            content.style.display = "block";
+            toggleBtn.innerHTML = "&#9660;";  // ▼ icon
+        }
+    });
+});
+
+
+// ---------------
+// COPY CODE BUTTON
+// ---------------
+document.querySelectorAll("pre").forEach(preBlock => {
+    const copyBtn = document.createElement("button");
+    copyBtn.innerText = "Copy Code";
+    copyBtn.classList.add("copy-btn");
+
+    preBlock.parentNode.insertBefore(copyBtn, preBlock);
+
+    copyBtn.addEventListener("click", () => {
+        const codeText = preBlock.innerText;
+
+        navigator.clipboard.writeText(codeText)
+            .then(() => {
+                copyBtn.innerText = "Copied!";
+                setTimeout(() => copyBtn.innerText = "Copy Code", 1500);
+            });
+    });
+});
+
+
+// ---------------
+// SMOOTH MODULE HIGHLIGHTING
+// ---------------
+document.querySelectorAll(".section").forEach(section => {
+    section.addEventListener("mouseenter", () => {
+        section.style.boxShadow = "0 6px 18px rgba(0,0,0,0.15)";
+        section.style.transform = "scale(1.01)";
+        section.style.transition = "0.2s ease";
+    });
+
+    section.addEventListener("mouseleave", () => {
+        section.style.boxShadow = "0 4px 14px rgba(0,0,0,0.1)";
+        section.style.transform = "scale(1.0)";
+    });
+});
+
+
+// ---------------
+// SCROLL TO TOP BUTTON
+// ---------------
+const topBtn = document.createElement("button");
+topBtn.innerText = "↑ Top";
+topBtn.classList.add("top-btn");
+document.body.appendChild(topBtn);
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+});
+
+topBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>8-Bit RISC ALU</h1>
+        <p> Designed and implemented an 8-bit RISC processor using Verilog and Xilinx Vivado.
+            The CPU consists of an ALU, Register File, Instruction Memory, and a Control Unit
+            based on a 3-stage FSM (Fetch–Decode–Execute). Comprehensive testbench created
+            to generate waveforms for verification.</p>
+        <p><a href="image.png">Schematic of the 8 bit RISC ALU</a></p>
+    </header>
+    <main>
+        <div class="project-section">
+            <h2>1) Program Counter (PC)</h2>
+            <p>
+                The Program Counter (PC) is responsible for storing the address of the
+                current instruction being executed by the CPU. After every instruction,
+                it increments automatically to point to the next instruction in memory.
+            </p>
+
+            <ul>
+                <li>Holds the current instruction address</li>
+                <li>Automatically increments every clock cycle</li>
+                <li>Supports branching and jumping (future enhancement)</li>
+                <li>Synchronous update using clock and reset</li>
+            </ul>
+            <p><a href="programcounter.png">Schematic of program counter</a></p>
+
+        </div>
+        </div>
+        <div class="project-section">
+            <h2>2) Instruction Memory</h2>
+            <p>
+                Instruction Memory stores the machine instructions executed by the CPU.
+                The Program Counter supplies the address, and the memory outputs the
+                corresponding instruction every cycle.
+            </p>
+
+            <ul>
+                <li>Stores 8-bit instructions</li>
+                <li>Addressed using the Program Counter</li>
+                <li>Preloaded with instructions during simulation</li>
+                <li>Combinational read operation</li>
+            </ul>
+
+            <p><a href="Instruction memory.png">Schematic of Instruction Memory</a></p>
+
+        </div>
+        <div class="project-section">
+            <h2>3) Control Unit (FSM)</h2>
+            <p>
+                The Control Unit decodes the instruction and generates control signals
+                required by the ALU and Register File. It operates as a simple
+                three-state FSM: FETCH → DECODE → EXECUTE.
+            </p>
+
+            <ul>
+                <li>Decodes opcode from instruction</li>
+                <li>Generates ALU selection signals</li>
+                <li>Selects register addresses for read/write</li>
+                <li>Asserts write enable during EXECUTE state</li>
+            </ul>
+
+            <p><A href="ControlUnit.png">Schematic of Control Unit</A></p>
+        </div>
+        <div class="project-section">
+            <h2>4) Arithmetic Logic Unit (ALU)</h2>
+            <p>
+                The ALU performs all arithmetic and logical operations of the CPU.
+                It takes two 8-bit inputs and produces an 8-bit output based on the
+                selected operation.
+            </p>
+
+            <ul>
+                <li>Supports ADD, SUB, AND, OR, XOR</li>
+                <li>Zero flag generation</li>
+                <li>Operates based on ALU_Sel control lines</li>
+            </ul>
+            <p><a href="ALU.png">Schematic of ALU</a></p>
+        </div>
+        
+        <div class="project-section">
+            <h2>5) Register File</h2>
+            <p>
+                The Register File stores temporary values used by the CPU during
+                instruction execution. It includes two read ports and one write port.
+            </p>
+
+            <ul>
+                <li>Contains 8 registers (8-bit each)</li>
+                <li>Two read ports for ALU input</li>
+                <li>One write port controlled by Control Unit</li>
+                <li>Registers reset on system reset</li>
+            </ul>
+            <p><a href="registerfile.png">Schematic of Register File</a></p>
+
+        </div>
+        <div class="project-section">
+            <h2>6) Full 8-bit RISC CPU</h2>
+            <p>
+                The complete CPU integrates the Program Counter, Instruction Memory,
+                Control Unit, Register File, and ALU into a functioning RISC datapath.
+            </p>
+
+            <ul>
+                <li>Implements Fetch → Decode → Execute cycle</li>
+                <li>All modules connected through shared datapath</li>
+                <li>Simulated in Xilinx Vivado using testbench</li>
+                <li>Produces waveforms for each instruction</li>
+            </ul>
+
+            <p><A href="waveforms.png">waveforms of the output</A>
+            </p>
+        </div>
+        <div class="project-section">
+            <h2>7) Testbench for 8-bit RISC CPU</h2>
+            <p>
+                The testbench is used to verify the functionality of the 8-bit RISC CPU.
+                It generates the clock and reset signals, loads sample instructions, and
+                observes the waveform outputs for correct ALU operations and control
+                signal transitions. The testbench ensures the processor executes the
+                Fetch → Decode → Execute cycle correctly.
+            </p>
+
+            <ul>
+                <li>Generates 10ns clock signal</li>
+                <li>Applies reset pulse</li>
+                <li>Runs CPU for multiple cycles</li>
+                <li>Monitors instruction flow and ALU output</li>
+            </ul>
+
+        </div>
+        <div class="section">
+            <h1>Source Code including testbench</h1>
+            <h2>1. ALU (Arithmetic Logic Unit)</h2>
+            <pre><code>
+module ALU (
+    input  [7:0] A, B,       // Operands
+    input  [2:0] ALU_Sel,    // ALU operation select
+    output reg [7:0] ALU_Out,
+    output reg Zero_Flag
+);
+always @(*) begin
+    case (ALU_Sel)
+        3'b000: ALU_Out = A + B;          // ADD
+        3'b001: ALU_Out = A - B;          // SUB
+        3'b010: ALU_Out = A & B;          // AND
+        3'b011: ALU_Out = A | B;          // OR
+        3'b100: ALU_Out = A ^ B;          // XOR
+        3'b101: ALU_Out = B;              // MOV
+        3'b110: ALU_Out = (A == B) ? 8'd1 : 8'd0; // CMP
+        3'b111: ALU_Out = (A == ~B) ? 8'd1 : 8'd0; // CMP NEGATIVE
+        default: ALU_Out = 8'd0;
+    endcase
+    Zero_Flag = (ALU_Out == 8'd0);
+end
+endmodule
+    </code></pre>
+        </div>
+
+        <!-- Register File Section -->
+        <div class="section">
+            <h2>2. Register File</h2>
+            <pre><code>
+module RegisterFile (
+    input clk, rst,
+    input write_en,
+    input [2:0] read_addr1, read_addr2, write_addr,
+    input [7:0] write_data,
+    output [7:0] read_data1, read_data2,
+    output reg [7:0] regfile
+);
+
+reg [7:0] regs [7:0]; // 8 registers (R0-R7)
+assign read_data1 = regs[read_addr1];
+assign read_data2 = regs[read_addr2];
+
+always @(posedge clk or posedge rst) begin
+    if (rst)
+        regs[0] <= 8'd0; // Reset R0
+    else if (write_en)
+        regs[write_addr] <= write_data;
+end
+
+integer i;
+always @(posedge rst) begin
+    for (i = 0; i < 8; i = i + 1)
+        regfile[i] <= 8'd0;
+end
+
+endmodule
+    </code></pre>
+        </div>
+
+        <!-- Program Counter -->
+        <div class="section">
+            <h2>3. Program Counter</h2>
+            <pre><code>
+module ProgramCounter (
+    input clk, rst,
+    input jmp_en,
+    input [7:0] jmp_addr,
+    output reg [7:0] PC
+);
+
+always @(posedge clk or posedge rst) begin
+    if (rst)
+        PC <= 8'd0;
+    else if (jmp_en)
+        PC <= jmp_addr;
+    else
+        PC <= PC + 1;
+end
+
+endmodule
+    </code></pre>
+        </div>
+
+        <!-- Instruction Memory -->
+        <div class="section">
+            <h2>4. Instruction Memory</h2>
+            <pre><code>
+module InstructionMemory (
+    input [7:0] addr,
+    output reg [7:0] instruction
+);
+
+reg [7:0] memory [0:255];
+initial begin
+    memory[0] = 8'b000_001_010;  // ADD R1, R2
+    memory[1] = 8'b001_010_011;  // SUB R2, R3
+    memory[2] = 8'b010_011_100;  // AND R3, R4
+    memory[3] = 8'b011_100_101;  // OR  R4, R5
+    memory[4] = 8'b000_000_000;  // NOP
+end
+
+always @(*) 
+    instruction = memory[addr];
+
+endmodule
+    </code></pre>
+        </div>
+
+        <!-- Control Unit -->
+        <div class="section">
+            <h2>5. Control Unit (FSM)</h2>
+            <pre><code>
+module ControlUnit (
+    input clk, rst,
+    input [7:0] instruction,
+    output reg [2:0] ALU_Sel,
+    output reg [2:0] read_addr1, read_addr2, write_addr,
+    output reg write_en,
+    output reg jmp_en,
+    output reg [7:0] jmp_addr
+);
+
+reg [1:0] state;
+parameter FETCH=2'd0, DECODE=2'd1, EXECUTE=2'd2;
+
+always @(posedge clk or posedge rst) begin
+    if (rst) begin
+        state <= FETCH;
+        write_en <= 0;
+        jmp_en <= 0;
+    end
+    else begin
+        case (state)
+            FETCH: state <= DECODE;
+
+            DECODE: begin
+                ALU_Sel   <= instruction[7:5];
+                write_addr<= instruction[4:3];
+                read_addr1<= instruction[4:3];
+                read_addr2<= instruction[2:0];
+                state     <= EXECUTE;
+            end
+
+            EXECUTE: begin
+                write_en <= 1;
+                state    <= FETCH;
+            end
+        endcase
+    end
+end
+
+endmodule
+    </code></pre>
+        </div>
+
+        <!-- CPU Top Module -->
+        <div class="section">
+            <h2>6. CPU Top Module</h2>
+            <pre><code>
+module CPU_Top (
+    input clk, rst
+);
+
+wire [7:0] instruction, PC_out;
+wire [7:0] read_data1, read_data2, ALU_out;
+wire [2:0] ALU_Sel, read_addr1, read_addr2, write_addr;
+wire write_en, jmp_en;
+wire [7:0] jmp_addr;
+wire Zero_Flag;
+
+// Instantiate modules
+ProgramCounter PC(clk, rst, jmp_en, jmp_addr, PC_out);
+InstructionMemory IM(PC_out, instruction);
+ControlUnit CU(clk, rst, instruction, ALU_Sel, read_addr1, read_addr2, write_addr, write_en, jmp_en, jmp_addr);
+RegisterFile RF(clk, rst, write_en, read_addr1, read_addr2, write_addr, ALU_out, read_data1, read_data2);
+ALU ALU1(read_data1, read_data2, ALU_Sel, ALU_out, Zero_Flag);
+
+endmodule
+    </code></pre>
+        </div>
+
+        <!-- Testbench -->
+        <div class="section">
+            <h2>7. Testbench</h2>
+            <pre><code>
+`timescale 1ns/1ps
+
+module tb_RISC_CPU;
+
+reg clk;
+reg rst;
+
+wire [7:0] alu_out;
+wire [7:0] instr;
+wire [2:0] alu_sel;
+wire write_en;
+wire [2:0] read_addr1, read_addr2, write_addr;
+wire jmp_en;
+wire [7:0] jmp_addr;
+
+// Instantiate CPU
+RISC_CPU uut (
+    .clk(clk),
+    .rst(rst),
+    .alu_out(alu_out),
+    .instruction(instr),
+    .ALU_Sel(alu_sel),
+    .write_en(write_en),
+    .read_addr1(read_addr1),
+    .read_addr2(read_addr2),
+    .write_addr(write_addr),
+    .jmp_en(jmp_en),
+    .jmp_addr(jmp_addr)
+);
+
+// Clock
+always #5 clk = ~clk;
+
+initial begin
+    clk = 0;
+    rst = 1;
+    #20 rst = 0;
+    #200;
+    $stop;
+end
+
+initial begin
+    $monitor("Time=%0t | Instr=%b | ALU_Sel=%b | ALU_Out=%b | W_En=%b",
+             $time, instr, alu_sel, alu_out, write_en);
+end
+
+endmodule
+    </code></pre>
+        </div>
+    </main>
+    <footer>
+
+    </footer>
+</body>
+
+</html>

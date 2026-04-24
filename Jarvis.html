@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarvis-A voice assistant</title>
+</head>
+<style>
+    /* RESET */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        background: #06090f;
+        color: #eaffff;
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+        padding: 120px 20px 40px;
+    }
+
+    /* CONTAINER */
+    #jarvis-project {
+        max-width: 1100px;
+        margin: auto;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* HEADINGS */
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+        color: #eaffff;
+        text-align: left;
+    }
+
+    h3 {
+        font-size: 1.4rem;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        color: #cfefff;
+        text-align: left;
+    }
+
+    /* PARAGRAPHS */
+    p {
+        margin-bottom: 12px;
+        line-height: 1.6;
+        color: #d9f3ff;
+    }
+
+    /* LISTS */
+    ul {
+        margin-left: 20px;
+        margin-bottom: 18px;
+    }
+
+    li {
+        margin-bottom: 6px;
+    }
+
+    /* LINKS */
+    a {
+        color: #00d9ff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-shadow: 0 0 10px rgba(0, 217, 255, 0.6);
+    }
+
+    /* CODE BLOCK */
+    pre {
+        background: #05070d;
+        padding: 18px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        overflow-x: auto;
+        margin-top: 15px;
+        color: #eaffff;
+        font-size: 0.88rem;
+    }
+
+    code {
+        font-family: "JetBrains Mono", "Fira Code", monospace;
+        color: #dff6ff;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        body {
+            padding-top: 90px;
+        }
+
+        #jarvis-project {
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+        }
+    }
+</style>
+
+<script>
+    document.getElementById("toggleSource").addEventListener("click", function () {
+        const codeBlock = document.getElementById("sourceCode");
+        codeBlock.style.display = codeBlock.style.display === "none" ? "block" : "none";
+    });
+</script>
+
+<body>
+    <section id="jarvis-project">
+        <h2>Jarvis – Voice Controlled Desktop Assistant</h2>
+
+        <h3>Project Description</h3>
+        <p>
+            Jarvis is a Python-based voice-controlled personal assistant that uses
+            Google's Speech Recognition API and the pyttsx3 text-to-speech engine to respond
+            to user commands. It works on a wake-word system — when the user says
+            <strong>"Jarvis"</strong>, the assistant activates and listens for the next instruction.
+            It can open websites, tell the current time, respond to basic conversational
+            queries, and gracefully shut down when instructed. The system includes ambient
+            noise handling, error handling, and continuous real-time microphone listening.
+        </p>
+
+        <h3>Key Features</h3>
+        <ul>
+            <li>Wake-word activation using the keyword <strong>"Jarvis"</strong>.</li>
+            <li>Voice-controlled automation of websites (Google, YouTube, Facebook).</li>
+            <li>Speaks current system time on request.</li>
+            <li>Responds to conversational prompts like “How are you?”.</li>
+            <li>Graceful shutdown when the user says “stop”.</li>
+            <li>Error handling for ambient noise, silence, or recognition failures.</li>
+        </ul>
+
+        <h3>Applications</h3>
+        <ul>
+            <li>Hands-free desktop control.</li>
+            <li>Accessibility tool for users with mobility limitations.</li>
+            <li>Voice automation for productivity.</li>
+            <li>Customizable assistant for personal workflow automation.</li>
+            <li>Educational project for learning speech recognition + Python automation.</li>
+        </ul>
+
+        <h3>Future Enhancements</h3>
+        <ul>
+            <li>Add wake-word detection without constant microphone polling (Snowboy / Porcupine).</li>
+            <li>Integrate with ChatGPT or LLMs for intelligent dialogue.</li>
+            <li>Add system-level controls (volume, brightness, music playback, app launching).</li>
+            <li>GUI dashboard showing logs and system activity.</li>
+            <li>Advanced NLP instead of keyword matching.</li>
+            <li>Offline speech recognition using Vosk / Whisper.</li>
+        </ul>
+
+        <h3>Source Code</h3>
+
+        <pre>
+import speech_recognition as sr
+import pyttsx3
+import webbrowser
+import time
+
+recognizer = sr.Recognizer()
+engine = pyttsx3.init()
+
+def speak(text):
+    engine.say(text)
+    engine.runAndWait()
+
+def processCommand(command):
+    command = command.lower()
+
+    if 'open google' in command:
+        speak("Opening Google.")
+        webbrowser.open("http://www.google.com")
+
+    elif 'open youtube' in command:
+        speak("Opening YouTube.")
+        webbrowser.open("https://www.youtube.com")
+
+    elif 'open facebook' in command:
+        speak("Opening Facebook.")
+        webbrowser.open("https://facebook.com")
+
+    elif 'time' in command:
+        current_time = time.strftime("%I:%M %p")
+        speak(f"The current time is {current_time}.")
+
+    elif 'how are you' in command:
+        speak("I'm doing great, thank you for asking!")
+
+    elif 'stop' in command:
+        speak("Goodbye! I am shutting down.")
+        exit()
+
+    else:
+        speak("Sorry, I didn't understand that.")
+
+while True:
+    try:
+        with sr.Microphone() as source:
+            print("Listening for wake word...")
+            recognizer.adjust_for_ambient_noise(source)
+            audio = recognizer.listen(source, timeout=5, phrase_time_limit=3)
+
+        word = recognizer.recognize_google(audio)
+        print("Recognized:", word)
+
+        if word.lower() == "jarvis":
+            speak("Yes, how can I assist you?")
+            with sr.Microphone() as source:
+                recognizer.adjust_for_ambient_noise(source)
+                audio = recognizer.listen(source, timeout=5, phrase_time_limit=5)
+                command = recognizer.recognize_google(audio)
+                processCommand(command)
+
+        except Exception as e:
+        print("Error:", e)
+</pre>
+
+
+    </section>
+    </section>
+</body>
+
+</html>
